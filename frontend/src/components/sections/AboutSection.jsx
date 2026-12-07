@@ -169,48 +169,49 @@ export default function AboutSection({ setActiveTab, isStandalonePage = false, r
           {/* LEFT COLUMN: Journey Narrative & 3 Core Pillar Cards */}
           <div className="lg:col-span-7 space-y-2 xs:space-y-2.5 sm:space-y-4 lg:space-y-5">
 
-            {/* Header Block & Narrative: Right-floated illustration on mobile allows bio content to start immediately below 'my journey' without any empty gap space */}
+            {/* Header Block & Narrative: Mobile places larger animation cleanly beside heading so bio spans full width with zero awkward gap; Desktop layout unchanged */}
             <div className="animate-heading-fade-slide-up">
-              {/* Mobile Only: Top-Right Developer Illustration (Floated Right on Mobile, slowly coming from right side on scroll/refresh) */}
-              <div
-                ref={illustrationRef}
-                className={`lg:hidden float-right ml-3 xs:ml-3.5 mb-2 mt-1 xs:mt-1.5 lg:mt-0 w-[155px] xs:w-[175px] sm:w-[200px] select-none ${
-                  isInView
-                    ? illustrationShouldSlide
-                      ? 'animate-mobile-about-slide'
-                      : 'opacity-100 translate-x-0'
-                    : 'opacity-0 translate-x-10'
-                }`}
-              >
-                <AboutDeveloper3DAnimation variant="mobile" />
+              <div className="flex items-center justify-between gap-2 lg:block">
+                <div className="flex-1 min-w-0">
+                  {/* Sub-header / Category Tag: ABOUT ME — */}
+                  <div className="flex items-center gap-2.5 mb-1.5 xs:mb-2 sm:mb-2.5 lg:mb-2">
+                    <span className="text-[13px] xs:text-[13.5px] sm:text-[13px] font-black tracking-wider text-[#1E6BFF] uppercase">
+                      ABOUT ME
+                    </span>
+                    <span className="w-8 sm:w-10 h-[2.5px] bg-[#1E6BFF] rounded-full inline-block"></span>
+                  </div>
+
+                  {/* Main Headline */}
+                  {isStandalonePage ? (
+                    <h1 className="text-[23px] xs:text-[25px] sm:text-3xl lg:text-[35px] font-black text-slate-800 tracking-tight leading-[1.15] mb-0 lg:mb-3">
+                      A little about <span className="block lg:inline text-[#1E6BFF]">my journey</span>
+                    </h1>
+                  ) : (
+                    <h2 className="text-[23px] xs:text-[25px] sm:text-3xl lg:text-[35px] font-black text-slate-800 tracking-tight leading-[1.15] mb-0 lg:mb-3">
+                      A little about <span className="block lg:inline text-[#1E6BFF]">my journey</span>
+                    </h2>
+                  )}
+                </div>
+
+                {/* Mobile Only: Slightly larger Top-Right Developer Animation without desktop layout changes */}
+                <div
+                  ref={illustrationRef}
+                  className={`lg:hidden flex-shrink-0 w-[172px] xs:w-[194px] sm:w-[232px] -mr-2 xs:-mr-2.5 select-none ${
+                    isInView
+                      ? illustrationShouldSlide
+                        ? 'animate-mobile-about-slide'
+                        : 'opacity-100 translate-x-0'
+                      : 'opacity-0 translate-x-10'
+                  }`}
+                >
+                  <AboutDeveloper3DAnimation variant="mobile" />
+                </div>
               </div>
 
-              {/* Sub-header / Category Tag: ABOUT ME — */}
-              <div className="flex items-center gap-2.5 mb-2.5 xs:mb-3 sm:mb-3 lg:mb-2">
-                <span className="text-[13px] xs:text-[13.5px] sm:text-[13px] font-black tracking-wider text-[#1E6BFF] uppercase">
-                  ABOUT ME
-                </span>
-                <span className="w-8 sm:w-10 h-[2.5px] bg-[#1E6BFF] rounded-full inline-block"></span>
-              </div>
-
-              {/* Main Headline */}
-              {isStandalonePage ? (
-                <h1 className="text-[25px] xs:text-[27px] sm:text-3xl lg:text-[35px] font-black text-slate-800 tracking-tight leading-[1.15] mb-2 sm:mb-3">
-                  A little about <span className="block lg:inline text-[#1E6BFF]">my journey</span>
-                </h1>
-              ) : (
-                <h2 className="text-[25px] xs:text-[27px] sm:text-3xl lg:text-[35px] font-black text-slate-800 tracking-tight leading-[1.15] mb-2 sm:mb-3">
-                  A little about <span className="block lg:inline text-[#1E6BFF]">my journey</span>
-                </h2>
-              )}
-
-              {/* Paragraph Bio: Starts immediately under 'my journey', wraps around the floated right-side image, and continues */}
-              <p className="text-[14px] xs:text-[14.5px] sm:text-[15px] text-slate-600 leading-relaxed font-normal text-justify lg:text-left">
+              {/* Paragraph Bio: Starts immediately below on mobile at full width without partial-line gaps */}
+              <p className="mt-1.5 xs:mt-2 sm:mt-2.5 lg:mt-0 text-[14px] xs:text-[14.5px] sm:text-[15px] text-slate-600 leading-relaxed font-normal text-justify lg:text-left">
                 {bioText}
               </p>
-
-              {/* Clearfix for float */}
-              <div className="clear-both"></div>
             </div>
 
             {/* 3 Pillar Cards in a Horizontal Row with Staggered Entrance Animations (Optimized for Mobile, Center Aligned, Custom Badges & Bottom Accents) */}
