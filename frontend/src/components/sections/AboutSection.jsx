@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { assetUrl } from '../../utils/assetUrl';
+import AboutDeveloper3DAnimation from './AboutDeveloper3DAnimation';
 
 export default function AboutSection({ setActiveTab, isStandalonePage = false, refreshingSection = null, refreshKey = 0 }) {
   const [isInView, setIsInView] = useState(false);
@@ -182,12 +182,7 @@ export default function AboutSection({ setActiveTab, isStandalonePage = false, r
                     : 'opacity-0 translate-x-10'
                 }`}
               >
-                <img
-                  src={assetUrl('about-illustration.png')}
-                  alt="Developer Working Illustration"
-                  className="w-full h-auto object-contain select-none drop-shadow-sm pointer-events-none"
-                  loading="eager"
-                />
+                <AboutDeveloper3DAnimation variant="mobile" />
               </div>
 
               {/* Sub-header / Category Tag: ABOUT ME — */}
@@ -327,12 +322,7 @@ export default function AboutSection({ setActiveTab, isStandalonePage = false, r
             className="hidden lg:flex lg:col-span-5 items-center justify-center relative select-none animate-card-slide-fade pt-4 lg:pt-0"
           >
             <div className="relative w-full max-w-[320px] sm:max-w-[420px] lg:max-w-[480px] flex items-center justify-center">
-              <img
-                src={assetUrl('about-illustration.png')}
-                alt="Developer Working Illustration - Better Code Better Tomorrow"
-                className="w-full h-auto max-h-[300px] sm:max-h-[360px] lg:max-h-[440px] object-contain drop-shadow-xs transition-transform duration-300 hover:scale-[1.02] select-none"
-                loading="eager"
-              />
+              <AboutDeveloper3DAnimation variant="desktop" />
             </div>
           </div>
 
