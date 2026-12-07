@@ -169,12 +169,12 @@ export default function AboutSection({ setActiveTab, isStandalonePage = false, r
           {/* LEFT COLUMN: Journey Narrative & 3 Core Pillar Cards */}
           <div className="lg:col-span-7 space-y-2 xs:space-y-2.5 sm:space-y-4 lg:space-y-5">
 
-            {/* Header Block & Narrative: Mobile places larger animation cleanly beside heading so bio spans full width with zero awkward gap; Desktop layout unchanged */}
+            {/* Header Block & Narrative: Mobile bottom-aligns slightly taller animation tightly beside heading with zero gap; Desktop layout unchanged */}
             <div className="animate-heading-fade-slide-up">
-              <div className="flex items-center justify-between gap-2 lg:block">
+              <div className="flex items-end justify-between gap-1 lg:block">
                 <div className="flex-1 min-w-0">
                   {/* Sub-header / Category Tag: ABOUT ME — */}
-                  <div className="flex items-center gap-2.5 mb-1.5 xs:mb-2 sm:mb-2.5 lg:mb-2">
+                  <div className="flex items-center gap-2.5 mb-2 xs:mb-2.5 sm:mb-2.5 lg:mb-2">
                     <span className="text-[13px] xs:text-[13.5px] sm:text-[13px] font-black tracking-wider text-[#1E6BFF] uppercase">
                       ABOUT ME
                     </span>
@@ -183,20 +183,20 @@ export default function AboutSection({ setActiveTab, isStandalonePage = false, r
 
                   {/* Main Headline */}
                   {isStandalonePage ? (
-                    <h1 className="text-[23px] xs:text-[25px] sm:text-3xl lg:text-[35px] font-black text-slate-800 tracking-tight leading-[1.15] mb-0 lg:mb-3">
+                    <h1 className="text-[22px] xs:text-[24px] sm:text-3xl lg:text-[35px] font-black text-slate-800 tracking-tight leading-[1.15] mb-0 lg:mb-3">
                       A little about <span className="block lg:inline text-[#1E6BFF]">my journey</span>
                     </h1>
                   ) : (
-                    <h2 className="text-[23px] xs:text-[25px] sm:text-3xl lg:text-[35px] font-black text-slate-800 tracking-tight leading-[1.15] mb-0 lg:mb-3">
+                    <h2 className="text-[22px] xs:text-[24px] sm:text-3xl lg:text-[35px] font-black text-slate-800 tracking-tight leading-[1.15] mb-0 lg:mb-3">
                       A little about <span className="block lg:inline text-[#1E6BFF]">my journey</span>
                     </h2>
                   )}
                 </div>
 
-                {/* Mobile Only: Slightly larger Top-Right Developer Animation without desktop layout changes */}
+                {/* Mobile Only: Slightly taller Top-Right Developer Animation without desktop layout changes */}
                 <div
                   ref={illustrationRef}
-                  className={`lg:hidden flex-shrink-0 w-[172px] xs:w-[194px] sm:w-[232px] -mr-2 xs:-mr-2.5 select-none ${
+                  className={`lg:hidden flex-shrink-0 w-[186px] xs:w-[216px] sm:w-[254px] -ml-1 -mr-3 xs:-mr-3.5 -mb-0.5 select-none ${
                     isInView
                       ? illustrationShouldSlide
                         ? 'animate-mobile-about-slide'
@@ -208,8 +208,8 @@ export default function AboutSection({ setActiveTab, isStandalonePage = false, r
                 </div>
               </div>
 
-              {/* Paragraph Bio: Starts immediately below on mobile at full width without partial-line gaps */}
-              <p className="mt-1.5 xs:mt-2 sm:mt-2.5 lg:mt-0 text-[14px] xs:text-[14.5px] sm:text-[15px] text-slate-600 leading-relaxed font-normal text-justify lg:text-left">
+              {/* Paragraph Bio: Starts immediately below on mobile with tight spacing */}
+              <p className="mt-1 xs:mt-1.5 sm:mt-2 lg:mt-0 text-[14px] xs:text-[14.5px] sm:text-[15px] text-slate-600 leading-relaxed font-normal text-justify lg:text-left">
                 {bioText}
               </p>
             </div>
